@@ -1,4 +1,7 @@
 // ReSharper disable once CheckNamespace
+
+using SabakaMetal;
+
 namespace Internal.Runtime.CompilerHelpers;
 
 class StartupCodeHelpers
@@ -12,10 +15,10 @@ class StartupCodeHelpers
     [System.Runtime.RuntimeExport("RhpPInvokeReturn")]
     static void RhpPInvokeReturn(System.IntPtr frame) { }
     [System.Runtime.RuntimeExport("RhpFallbackFailFast")]
-    static void RhpFallbackFailFast() { while (true) ; }
+    static void RhpFallbackFailFast() { Kernel.Panic("RhpFallbackFailFast"); }
 }
 
 class ThrowHelpers
 {
-    static void ThrowInvalidProgramException() { while (true) ; }
+    static void ThrowInvalidProgramException() { Kernel.Panic("InvalidProgram"); }
 }

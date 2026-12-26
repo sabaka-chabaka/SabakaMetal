@@ -1,4 +1,7 @@
 // ReSharper disable once CheckNamespace
+
+using SabakaMetal;
+
 namespace System;
 
 public class Attribute { }
@@ -20,12 +23,12 @@ class Array<T> : Array { }
 
 public static class Buffer
 {
-    static void BulkMoveWithWriteBarrier(ref byte dest, ref byte src, ulong count) { while (true) ; }
+    static void BulkMoveWithWriteBarrier(ref byte dest, ref byte src, ulong count) { Kernel.Panic("BulkMoveWithWriteBarrier"); }
 }
 
 static class SpanHelpers
 {
-    static void Memmove(ref byte dest, ref byte src, nuint len) { while (true) ; }
-    static void Fill<T>(ref T dest, nuint count, T value) { while (true) ; }
-    static void ClearWithoutReferences(ref byte dest, nuint len) { while (true) ; }
+    static void Memmove(ref byte dest, ref byte src, nuint len) { Kernel.Panic("Memmove"); }
+    static void Fill<T>(ref T dest, nuint count, T value) { Kernel.Panic("Fill"); }
+    static void ClearWithoutReferences(ref byte dest, nuint len) { Kernel.Panic("ClearWithoutReferences"); }
 }
