@@ -12,4 +12,5 @@ if ($LASTEXITCODE -ne 0) { return }
 
 & "C:\Program Files\qemu\qemu-system-x86_64.exe" `
     -drive "if=pflash,format=raw,readonly=on,file=C:\Program Files\qemu\share\edk2-x86_64-code.fd" `
-    -drive "format=raw,file=fat:rw:esp"
+    -drive "format=raw,file=fat:rw:esp" `
+    -serial file:serial.log
