@@ -2,9 +2,15 @@ using SabakaMetal.Uefi;
 
 namespace SabakaMetal;
 
+internal unsafe struct NumberBuffer
+{
+    public fixed char Chars[21];
+}
+
 internal static unsafe class Console
 {
     static SystemTable* _systemTable;
+    static NumberBuffer _number;
     
     public static void Init(SystemTable* systemTable) => _systemTable = systemTable;
 
@@ -42,5 +48,23 @@ internal static unsafe class Console
     {
         uint buffer = c;
         _systemTable->ConOut->OutputString(_systemTable->ConOut, (char*)&buffer);
+    }
+
+    public static void PrintNumber(ulong value)
+    {
+        fixed (char* chars = _number.Chars)
+        {
+            int i = 20;
+            chars[i] = '\0';
+
+            do
+            {
+                i--;
+                chars[i] = (char)('0' + value % 10);
+                value /= 10;
+            } while (value != 0);
+            
+            Print(chars + i);
+        } 
     }
 }
