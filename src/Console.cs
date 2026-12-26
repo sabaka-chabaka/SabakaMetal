@@ -16,7 +16,7 @@ internal static unsafe class Console
 
     public static void Clear()
     {
-        _systemTable->ConOut->ClearScreen(_systemTable->ConOut);
+        Kernel.Check(_systemTable->ConOut->ClearScreen(_systemTable->ConOut));
     }
     
     public static void Print(string text)

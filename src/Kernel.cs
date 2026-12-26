@@ -22,4 +22,14 @@ internal static unsafe class Kernel
         Console.Print(message);
         while (true) ;
     }
+
+    public static void Check(ulong status)
+    {
+        if (status != 0)
+        {
+            Console.Print("\r\nStatus: ");
+            Console.PrintHex(status);
+            Panic("UEFI status isn't 0.");
+        }
+    }
 }
