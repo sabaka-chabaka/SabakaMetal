@@ -6,7 +6,7 @@ public unsafe struct SystemTable
     public char* FirmwareVendor;
     public uint FirmwareRevision;
     public void* ConsoleInHandle;
-    public void* ConIn;
+    public SimpleTextInput* ConIn;
     public void* ConsoleOutHandle;
     public SimpleTextOutput* ConOut;
 }
