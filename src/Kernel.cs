@@ -9,6 +9,7 @@ internal static unsafe class Kernel
     [System.Runtime.RuntimeExport("EfiMain")]
     static long EfiMain(void* imageHandle, SystemTable* systemTable)
     {
+        systemTable->ConOut->ClearScreen(systemTable->ConOut);
         Print(systemTable, "Woof from SabakaMetal!\r\n");
 
         while (true) ;
