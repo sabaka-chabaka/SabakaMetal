@@ -67,4 +67,26 @@ internal static unsafe class Console
             Print(chars + i);
         } 
     }
+
+    public static void PrintHex(ulong value)
+    {
+        fixed (char* digits = "0123456789ABCDEF")
+        {
+            Print("0x");
+            fixed (char* chars = _number.Chars)
+            {
+                int i = 20;
+                chars[i] = '\0';
+
+                do
+                {
+                    i--;
+                    chars[i] = digits[value % 16];
+                    value /= 16;
+                } while (value != 0);
+                
+                Print(chars + i);
+            }
+        }
+    }
 }
