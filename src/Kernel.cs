@@ -15,4 +15,11 @@ internal static unsafe class Kernel
         Shell.Run();
         return 0;
     }
+
+    public static void Panic(string message)
+    {
+        Console.Print("\r\nKERNEL PANIC: ");
+        Console.Print(message);
+        while (true) ;
+    }
 }

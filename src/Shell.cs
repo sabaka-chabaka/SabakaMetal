@@ -32,6 +32,7 @@ internal static unsafe class Shell
                             if (Is("help")) Console.Print("Commands: help, clear, bark\r\n");
                             else if (Is("clear")) Console.Clear();
                             else if (Is("bark")) Console.Print("Woof!\r\n");
+                            else if (Is("panic")) Kernel.Panic("manual panic");
                             else Console.Print("Unknown command\r\n");
                             break;
                         }
