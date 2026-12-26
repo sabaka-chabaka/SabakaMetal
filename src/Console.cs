@@ -18,6 +18,11 @@ internal static unsafe class Console
         fixed (char* chars = text)
             _systemTable->ConOut->OutputString(_systemTable->ConOut, chars);
     }
+    
+    public static void Print(char* text)
+    {
+        _systemTable->ConOut->OutputString(_systemTable->ConOut, text);
+    }
 
     public static char ReadKey()
     {
