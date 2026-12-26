@@ -23,9 +23,20 @@ internal static unsafe class Shell
                 case '\r':
                     Console.Print("\r\n");
                     _buffer.Chars[_length] = '\0';
-                    fixed (char* p = _buffer.Chars)
-                        Console.Print(p);
-                    Console.Print("\r\n");
+                    switch (_length)
+                    {
+                        case 0:
+                            break;
+                        default:
+                        {
+                            if (Is("help")) Console.Print("Commands: help, clear, bark\r\n");
+                            else if (Is("clear")) Console.Clear();
+                            else if (Is("bark")) Console.Print("Woof!\r\n");
+                            else Console.Print("Unknown command\r\n");
+                            break;
+                        }
+                    }
+
                     _length = 0;
                     Console.Print("> ");
                     break;
@@ -45,6 +56,18 @@ internal static unsafe class Shell
                     }
                     break;
             }
+        }
+    }
+
+    static bool Is(string command)
+    {
+        fixed (char* c = command)
+        {
+            int i = 0;
+
+            while (c[i] != '\0' && _buffer.Chars[i] == c[i]) i++;
+
+            return _buffer.Chars[i] == c[i];
         }
     }
 }
