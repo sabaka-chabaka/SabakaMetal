@@ -1,30 +1,22 @@
-unsafe struct TextOutput
-{
-    void* _reset;
-    public delegate* unmanaged<TextOutput*, char*, ulong> OutputString;
-}
+using SabakaMetal.Uefi;
 
-unsafe struct SystemTable
-{
-    ulong _header1, _header2, _header3;
-    char* _firmwareVendor;
-    uint _firmwareRevision;
-    void* _consoleInHandle;
-    void* _conIn;
-    void* _consoleOutHandle;
-    public TextOutput* ConOut;
-}
+namespace SabakaMetal;
 
-unsafe class Kernel
+internal static unsafe class Kernel
 {
-    static void Main() { }
+    private static void Main() { }
 
     [System.Runtime.RuntimeExport("EfiMain")]
-    static long EfiMain(void* image, SystemTable* table)
+    private static long EfiMain(void* imageHandle, SystemTable* systemTable)
     {
-        fixed (char* text = "Woof from SabakaMetal!\r\n")
-            table->ConOut->OutputString(table->ConOut, text);
+        Print(systemTable, "Woof from SabakaMetal!\r\n");
 
         while (true) ;
+    }
+
+    private static void Print(SystemTable* systemTable, string text)
+    {
+        fixed (char* chars = text)
+            systemTable->ConOut->OutputString(systemTable->ConOut, chars);
     }
 }
