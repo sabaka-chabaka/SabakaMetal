@@ -18,4 +18,24 @@ internal static unsafe class Console
         fixed (char* chars = text)
             _systemTable->ConOut->OutputString(_systemTable->ConOut, chars);
     }
+
+    public static char ReadKey()
+    {
+        InputKey key;
+
+        while (true)
+        {
+            ulong status = _systemTable->ConIn->ReadKeyStroke(_systemTable->ConIn, &key);
+            if (status == 0)
+            {
+                return key.UnicodeChar;
+            }
+        }
+    }
+
+    public static void PrintChar(char c)
+    {
+        uint buffer = c;
+        _systemTable->ConOut->OutputString(_systemTable->ConOut, (char*)&buffer);
+    }
 }

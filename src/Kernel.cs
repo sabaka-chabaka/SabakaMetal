@@ -14,6 +14,14 @@ internal static unsafe class Kernel
         
         Console.Print("Woof from SabakaMetal!\r\n");
 
-        while (true) ;
+        while (true)
+        {
+            char c = Console.ReadKey();
+
+            if (c == '\r')
+                Console.Print("\r\n");
+            else
+                Console.PrintChar(c);
+        }
     }
 }
