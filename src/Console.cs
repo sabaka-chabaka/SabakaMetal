@@ -64,6 +64,10 @@ internal static unsafe class Console
         if (c == '\n')
         {
             _y += Graphics.CharHeight;
+            if (_y + Graphics.CharHeight > Graphics.Height)
+            {
+                Clear();
+            }
             return;
         }
         if (c == '\b')
@@ -77,6 +81,10 @@ internal static unsafe class Console
         Graphics.FillRect(_x, _y, Graphics.CharWidth, Graphics.CharHeight, 0x00000000);
         Graphics.DrawChar(_x, _y, c, 0x00FFFFFF);
         _x += Graphics.CharWidth;
+        if (_x + Graphics.CharWidth > Graphics.Width)
+        {
+            PrintChar('\r'); PrintChar('\n');
+        }
     }
 
     public static void PrintNumber(ulong value)
