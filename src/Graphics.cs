@@ -5,6 +5,9 @@ namespace SabakaMetal;
 internal static unsafe class Graphics
 {
     static Gop* _gop;
+    const int Scale = 2;
+    public const int CharWidth = 8 * Scale;
+    public const int CharHeight = 16 * Scale;
 
     public static void Init(SystemTable* table)
     {
@@ -34,5 +37,25 @@ internal static unsafe class Graphics
                     fb[py * stride + px] = color;
             }
         }   
+    }
+    
+    public static void DrawChar(int x, int y, char c, uint color)
+    {
+        if (c < 32 || c > 126) return;
+
+        fixed (char* font = Font.Data)
+        {
+            char* glyph = font + (c - 32) * CharHeight;
+
+            for (int i = 0; i < CharHeight; i++)
+            {
+                var bits = glyph[i];
+                for (int j = 0; j < CharWidth; j++)
+                {
+                    if ((bits & (0x8000 >> j)) != 0)
+                        FillRect(x + j, y + i, 1, 1, color);
+                }
+            }
+        }
     }
 }
