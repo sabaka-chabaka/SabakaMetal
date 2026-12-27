@@ -66,7 +66,8 @@ internal static unsafe class Console
             _y += Graphics.CharHeight;
             if (_y + Graphics.CharHeight > Graphics.Height)
             {
-                Clear();
+                Graphics.Scroll();
+                _y -= Graphics.CharHeight;
             }
             return;
         }

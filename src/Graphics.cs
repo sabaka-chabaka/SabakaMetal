@@ -60,4 +60,19 @@ internal static unsafe class Graphics
             }
         }
     }
+
+    public static void Scroll()
+    {
+        uint* fb = _gop->Mode->FrameBuffer;
+        
+        for (int py = 0; py < Height - CharHeight; py++)
+        {
+            for (int px = 0; px < Width; px++)
+            {
+                fb[py * _gop->Mode->Info->PixelsPerScanLine + px] = fb[(py + CharHeight) * _gop->Mode->Info->PixelsPerScanLine + px];
+            }
+        }
+        
+        FillRect(0, Height - CharHeight, Width, CharHeight, 0x00000000);
+    }
 }
