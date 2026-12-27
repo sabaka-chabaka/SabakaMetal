@@ -11,23 +11,33 @@ internal static unsafe class Console
 {
     static SystemTable* _systemTable;
     static NumberBuffer _number;
+    static int _x;
+    static int _y;
     
     public static void Init(SystemTable* systemTable) => _systemTable = systemTable;
 
     public static void Clear()
     {
-        Kernel.Check(_systemTable->ConOut->ClearScreen(_systemTable->ConOut));
+        Graphics.FillRect(0, 0, Graphics.Width, Graphics.Height, 0x00000000);
+        _x = 0;
+        _y = 0;
     }
     
     public static void Print(string text)
     {
         fixed (char* chars = text)
-            _systemTable->ConOut->OutputString(_systemTable->ConOut, chars);
+            Print(chars);
     }
     
     public static void Print(char* text)
     {
-        _systemTable->ConOut->OutputString(_systemTable->ConOut, text);
+        if (text == null) return;
+        
+        while (*text != '\0')
+        {
+            PrintChar(*text);
+            text++;
+        }
     }
 
     public static char ReadKey()
@@ -46,8 +56,27 @@ internal static unsafe class Console
 
     public static void PrintChar(char c)
     {
-        uint buffer = c;
-        _systemTable->ConOut->OutputString(_systemTable->ConOut, (char*)&buffer);
+        if (c == '\r')
+        {
+            _x = 0;
+            return;
+        }
+        if (c == '\n')
+        {
+            _y += Graphics.CharHeight;
+            return;
+        }
+        if (c == '\b')
+        {
+            if (_x != 0)
+            {
+                _x -= Graphics.CharWidth;
+            }
+            return;
+        }
+        Graphics.FillRect(_x, _y, Graphics.CharWidth, Graphics.CharHeight, 0x00000000);
+        Graphics.DrawChar(_x, _y, c, 0x00FFFFFF);
+        _x += Graphics.CharWidth;
     }
 
     public static void PrintNumber(ulong value)

@@ -9,9 +9,9 @@ internal static unsafe class Kernel
     [System.Runtime.RuntimeExport("EfiMain")]
     static long EfiMain(void* imageHandle, SystemTable* systemTable)
     {
+        Graphics.Init(systemTable);
         Console.Init(systemTable);
         Console.Clear();
-        Graphics.Init(systemTable);
         
         Shell.Run();
         return 0;

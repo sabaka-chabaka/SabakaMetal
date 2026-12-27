@@ -8,6 +8,8 @@ internal static unsafe class Graphics
     const int Scale = 2;
     public const int CharWidth = 8 * Scale;
     public const int CharHeight = 16 * Scale;
+    public static int Width => (int)_gop->Mode->Info->Width;
+    public static int Height => (int)_gop->Mode->Info->Height;
 
     public static void Init(SystemTable* table)
     {
