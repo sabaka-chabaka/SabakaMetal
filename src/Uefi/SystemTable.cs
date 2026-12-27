@@ -9,4 +9,8 @@ public unsafe struct SystemTable
     public SimpleTextInput* ConIn;
     public void* ConsoleOutHandle;
     public SimpleTextOutput* ConOut;
+    public void* StandardErrorHandle;
+    public void* StdErr;
+    public void* RuntimeServices;
+    public BootServices* BootServices;
 }

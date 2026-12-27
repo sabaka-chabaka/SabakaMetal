@@ -11,6 +11,7 @@ internal static unsafe class Kernel
     {
         Console.Init(systemTable);
         Console.Clear();
+        Graphics.Init(systemTable);
         
         Shell.Run();
         return 0;
