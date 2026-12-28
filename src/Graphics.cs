@@ -22,7 +22,7 @@ internal static unsafe class Graphics
         _gop = gop;
     }
 
-    public static void FillRect(int x, int y, int width, int height, uint color)
+    public static void FillRect(int x, int y, int width, int height, Color color)
     {
         int screenW = (int)_gop->Mode->Info->Width;
         int screenH = (int)_gop->Mode->Info->Height;
@@ -36,12 +36,12 @@ internal static unsafe class Graphics
             for (int px = x; px < x + width && px < screenW; px++)
             {
                 if (px >= 0)
-                    fb[py * stride + px] = color;
+                    fb[py * stride + px] = (uint)color;
             }
         }   
     }
     
-    public static void DrawChar(int x, int y, char c, uint color)
+    public static void DrawChar(int x, int y, char c, Color color)
     {
         if (c < 32 || c > 126) return;
 
@@ -73,6 +73,6 @@ internal static unsafe class Graphics
             }
         }
         
-        FillRect(0, Height - CharHeight, Width, CharHeight, 0x00000000);
+        FillRect(0, Height - CharHeight, Width, CharHeight, Color.Black);
     }
 }

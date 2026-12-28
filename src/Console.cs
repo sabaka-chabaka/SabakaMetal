@@ -13,31 +13,14 @@ internal static unsafe class Console
     static NumberBuffer _number;
     static int _x;
     static int _y;
-    
+
     public static void Init(SystemTable* systemTable) => _systemTable = systemTable;
 
-    public static void Clear()
+    public static void Clear(Color bg = Color.Black)
     {
-        Graphics.FillRect(0, 0, Graphics.Width, Graphics.Height, 0x00000000);
+        Graphics.FillRect(0, 0, Graphics.Width, Graphics.Height, bg);
         _x = 0;
         _y = 0;
-    }
-    
-    public static void Print(string text)
-    {
-        fixed (char* chars = text)
-            Print(chars);
-    }
-    
-    public static void Print(char* text)
-    {
-        if (text == null) return;
-        
-        while (*text != '\0')
-        {
-            PrintChar(*text);
-            text++;
-        }
     }
 
     public static char ReadKey()
@@ -47,48 +30,63 @@ internal static unsafe class Console
         while (true)
         {
             ulong status = _systemTable->ConIn->ReadKeyStroke(_systemTable->ConIn, &key);
-            if (status == 0)
-            {
+            if (status == 0 && key.UnicodeChar != '\0')
                 return key.UnicodeChar;
-            }
         }
     }
 
-    public static void PrintChar(char c)
+    public static void Print(string text, Color fg = Color.White, Color bg = Color.Black)
     {
-        if (c == '\r')
+        fixed (char* chars = text)
+            Print(chars, fg, bg);
+    }
+
+    public static void Print(char* text, Color fg = Color.White, Color bg = Color.Black)
+    {
+        if (text == null) return;
+
+        for (; *text != '\0'; text++)
+            PrintChar(*text, fg, bg);
+    }
+
+    public static void PrintChar(char c, Color fg = Color.White, Color bg = Color.Black)
+    {
+        switch (c)
         {
-            _x = 0;
-            return;
+            case '\r':
+                _x = 0;
+                return;
+            case '\n':
+                NewLine();
+                return;
+            case '\b':
+                if (_x > 0) _x -= Graphics.CharWidth;
+                return;
         }
-        if (c == '\n')
-        {
-            _y += Graphics.CharHeight;
-            if (_y + Graphics.CharHeight > Graphics.Height)
-            {
-                Graphics.Scroll();
-                _y -= Graphics.CharHeight;
-            }
-            return;
-        }
-        if (c == '\b')
-        {
-            if (_x != 0)
-            {
-                _x -= Graphics.CharWidth;
-            }
-            return;
-        }
-        Graphics.FillRect(_x, _y, Graphics.CharWidth, Graphics.CharHeight, 0x00000000);
-        Graphics.DrawChar(_x, _y, c, 0x00FFFFFF);
+
+        Graphics.FillRect(_x, _y, Graphics.CharWidth, Graphics.CharHeight, bg);
+        Graphics.DrawChar(_x, _y, c, fg);
         _x += Graphics.CharWidth;
+
         if (_x + Graphics.CharWidth > Graphics.Width)
         {
-            PrintChar('\r'); PrintChar('\n');
+            _x = 0;
+            NewLine();
         }
     }
 
-    public static void PrintNumber(ulong value)
+    static void NewLine()
+    {
+        _y += Graphics.CharHeight;
+
+        if (_y + Graphics.CharHeight > Graphics.Height)
+        {
+            Graphics.Scroll();
+            _y -= Graphics.CharHeight;
+        }
+    }
+
+    public static void PrintNumber(ulong value, Color fg = Color.White, Color bg = Color.Black)
     {
         fixed (char* chars = _number.Chars)
         {
@@ -97,34 +95,30 @@ internal static unsafe class Console
 
             do
             {
-                i--;
-                chars[i] = (char)('0' + value % 10);
+                chars[--i] = (char)('0' + value % 10);
                 value /= 10;
             } while (value != 0);
-            
-            Print(chars + i);
-        } 
+
+            Print(chars + i, fg, bg);
+        }
     }
 
-    public static void PrintHex(ulong value)
+    public static void PrintHex(ulong value, Color fg = Color.White, Color bg = Color.Black)
     {
         fixed (char* digits = "0123456789ABCDEF")
+        fixed (char* chars = _number.Chars)
         {
-            Print("0x");
-            fixed (char* chars = _number.Chars)
-            {
-                int i = 20;
-                chars[i] = '\0';
+            int i = 20;
+            chars[i] = '\0';
 
-                do
-                {
-                    i--;
-                    chars[i] = digits[value % 16];
-                    value /= 16;
-                } while (value != 0);
-                
-                Print(chars + i);
-            }
+            do
+            {
+                chars[--i] = digits[value % 16];
+                value /= 16;
+            } while (value != 0);
+
+            Print("0x", fg, bg);
+            Print(chars + i, fg, bg);
         }
     }
 }
