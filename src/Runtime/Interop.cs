@@ -2,6 +2,7 @@
 namespace System.Runtime;
 
 internal sealed class RuntimeExportAttribute(string entry) : Attribute;
+internal sealed class RuntimeImportAttribute(string entry) : Attribute;
 
 internal static unsafe class TypeCast
 {
