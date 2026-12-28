@@ -51,6 +51,8 @@ internal static unsafe class Console
 
     public static void PrintChar(char c, Color fg = Color.White, Color bg = Color.Black)
     {
+        Serial.Write(c);
+        
         switch (c)
         {
             case '\r':
