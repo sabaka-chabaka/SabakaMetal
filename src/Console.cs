@@ -23,17 +23,7 @@ internal static unsafe class Console
         _y = 0;
     }
 
-    public static char ReadKey()
-    {
-        InputKey key;
-
-        while (true)
-        {
-            ulong status = _systemTable->ConIn->ReadKeyStroke(_systemTable->ConIn, &key);
-            if (status == 0 && key.UnicodeChar != '\0')
-                return key.UnicodeChar;
-        }
-    }
+    public static char ReadKey() => Keyboard.ReadKey();
 
     public static void Print(string text, Color fg = Color.White, Color bg = Color.Black)
     {
