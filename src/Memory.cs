@@ -19,7 +19,7 @@ internal unsafe struct MapBuffer
 internal static unsafe class Memory
 {
     static MapBuffer _map;
-    static ulong _size = 16384;
+    static ulong _size;
     static ulong _descSize;
 
     public static void ExitBootServices(void* imageHandle, SystemTable* table)
