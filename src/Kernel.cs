@@ -14,7 +14,7 @@ internal static unsafe class Kernel
         Console.Clear();
         
         Memory.ExitBootServices(imageHandle, systemTable);
-        Console.Print("UEFI exit successful\r\n", bg: Color.Green);
+        Console.Write("UEFI exit successful\r\n", bg: Color.Green);
         
         Shell.Run();
         return 0;
@@ -22,8 +22,8 @@ internal static unsafe class Kernel
 
     public static void Panic(string message)
     {
-        Console.Print("\r\nKERNEL PANIC: ", bg: Color.Red);
-        Console.Print(message, bg: Color.Red);
+        Console.Write("\r\nKERNEL PANIC: ", bg: Color.Red);
+        Console.Write(message, bg: Color.Red);
         while (true) ;
     }
 
@@ -31,8 +31,8 @@ internal static unsafe class Kernel
     {
         if (status != 0)
         {
-            Console.Print("\r\nStatus: ", Color.Black, Color.Yellow);
-            Console.PrintHex(status, Color.Black, Color.Yellow);
+            Console.Write("\r\nStatus: ", Color.Black, Color.Yellow);
+            Console.WriteHex(status, Color.Black, Color.Yellow);
             Panic("UEFI status isn't 0.");
         }
     }

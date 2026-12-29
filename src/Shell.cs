@@ -12,7 +12,7 @@ internal static unsafe class Shell
 
     public static void Run()
     {
-        Console.Print("> ");
+        Console.Write("> ");
 
         while (true)
         {
@@ -21,7 +21,7 @@ internal static unsafe class Shell
             switch (c)
             {
                 case '\r':
-                    Console.Print("\r\n");
+                    Console.Write("\r\n");
                     _buffer.Chars[_length] = '\0';
                     switch (_length)
                     {
@@ -29,23 +29,23 @@ internal static unsafe class Shell
                             break;
                         default:
                         {
-                            if (Is("help")) Console.Print("Commands: help, clear, bark, panic\r\n");
+                            if (Is("help")) Console.Write("Commands: help, clear, bark, panic\r\n");
                             else if (Is("clear")) Console.Clear();
-                            else if (Is("bark")) Console.Print("Woof!\r\n");
+                            else if (Is("bark")) Console.Write("Woof!\r\n");
                             else if (Is("panic")) Kernel.Panic("manual panic");
-                            else Console.Print("Unknown command\r\n");
+                            else Console.Write("Unknown command\r\n");
                             break;
                         }
                     }
 
                     _length = 0;
-                    Console.Print("> ");
+                    Console.Write("> ");
                     break;
                 case '\b':
                     if (_length > 0)
                     {
                         _length--;
-                        Console.Print("\b \b");
+                        Console.Write("\b \b");
                     }
                     break;
                 default:
@@ -53,7 +53,7 @@ internal static unsafe class Shell
                     {
                         _buffer.Chars[_length] = c;
                         _length++;
-                        Console.PrintChar(c);
+                        Console.WriteChar(c);
                     }
                     break;
             }

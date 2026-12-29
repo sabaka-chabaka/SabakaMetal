@@ -25,21 +25,27 @@ internal static unsafe class Console
 
     public static char ReadKey() => Keyboard.ReadKey();
 
-    public static void Print(string text, Color fg = Color.White, Color bg = Color.Black)
+    public static void WriteLine(string text, Color fg = Color.White, Color bg = Color.Black)
     {
-        fixed (char* chars = text)
-            Print(chars, fg, bg);
+        Write(text, fg, bg);
+        Write("\r\n", fg, bg);
     }
 
-    public static void Print(char* text, Color fg = Color.White, Color bg = Color.Black)
+    public static void Write(string text, Color fg = Color.White, Color bg = Color.Black)
+    {
+        fixed (char* chars = text)
+            Write(chars, fg, bg);
+    }
+
+    public static void Write(char* text, Color fg = Color.White, Color bg = Color.Black)
     {
         if (text == null) return;
 
         for (; *text != '\0'; text++)
-            PrintChar(*text, fg, bg);
+            WriteChar(*text, fg, bg);
     }
 
-    public static void PrintChar(char c, Color fg = Color.White, Color bg = Color.Black)
+    public static void WriteChar(char c, Color fg = Color.White, Color bg = Color.Black)
     {
         Serial.Write(c);
         
@@ -78,7 +84,7 @@ internal static unsafe class Console
         }
     }
 
-    public static void PrintNumber(ulong value, Color fg = Color.White, Color bg = Color.Black)
+    public static void WriteNumber(ulong value, Color fg = Color.White, Color bg = Color.Black)
     {
         fixed (char* chars = _number.Chars)
         {
@@ -91,11 +97,11 @@ internal static unsafe class Console
                 value /= 10;
             } while (value != 0);
 
-            Print(chars + i, fg, bg);
+            Write(chars + i, fg, bg);
         }
     }
 
-    public static void PrintHex(ulong value, Color fg = Color.White, Color bg = Color.Black)
+    public static void WriteHex(ulong value, Color fg = Color.White, Color bg = Color.Black)
     {
         fixed (char* digits = "0123456789ABCDEF")
         fixed (char* chars = _number.Chars)
@@ -109,8 +115,8 @@ internal static unsafe class Console
                 value /= 16;
             } while (value != 0);
 
-            Print("0x", fg, bg);
-            Print(chars + i, fg, bg);
+            Write("0x", fg, bg);
+            Write(chars + i, fg, bg);
         }
     }
 }
