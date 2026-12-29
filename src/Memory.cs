@@ -22,6 +22,9 @@ internal static unsafe class Memory
     static ulong _size;
     static ulong _descSize;
 
+    static ulong _next;
+    static ulong _end;
+
     public static void ExitBootServices(void* imageHandle, SystemTable* table)
     {
         ulong size = 16384;
@@ -60,6 +63,25 @@ internal static unsafe class Memory
             Console.Write("Free MB: ");
             Console.WriteNumber(freePages * 4096 / 1024 / 1024);
             Console.Write("\r\n");
+        }
+    }
+
+    public static void InitAllocator()
+    {
+        fixed (ulong* map = _map.Data)
+        {
+            ulong best = 0;
+
+            for (ulong offset = 0; offset < _size; offset += _descSize)
+            {
+                var entry = (MemoryDescriptor*)((byte*)map + offset);
+                if (entry->Type == 7 && entry->NumberOfPages > best)
+                {
+                    best = entry->NumberOfPages;
+                    _next = entry->PhysicalStart;
+                    _end = entry->PhysicalStart + entry->NumberOfPages * 4096; 
+                }
+            }
         }
     }
 }
