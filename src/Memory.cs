@@ -84,4 +84,16 @@ internal static unsafe class Memory
             }
         }
     }
+
+    public static void* AllocPage()
+    {
+        if (_next >= _end)
+        {
+            Kernel.Panic("Out of memory.");
+        }
+
+        ulong page = _next;
+        _next += 4096;
+        return (void*)page;
+    }
 }

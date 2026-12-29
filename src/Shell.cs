@@ -34,6 +34,11 @@ internal static unsafe class Shell
                             else if (Is("bark")) Console.Write("Woof!\r\n");
                             else if (Is("panic")) Kernel.Panic("manual panic");
                             else if (Is("mem")) Memory.WriteMap();
+                            else if (Is("alloc"))
+                            {
+                                Console.WriteHex((ulong)Memory.AllocPage());
+                                Console.Write("\r\n");
+                            }
                             else Console.Write("Unknown command\r\n");
                             break;
                         }
