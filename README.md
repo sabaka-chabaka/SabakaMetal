@@ -8,6 +8,7 @@ A hobby OS written in C# with no standard library and no .NET runtime. Boots via
 - .NET 11 SDK
 - Visual Studio Build Tools with the "Desktop development with C++" workload
 - QEMU
+- NASM assembler
 
 ## Running
 
