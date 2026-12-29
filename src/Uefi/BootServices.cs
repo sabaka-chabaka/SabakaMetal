@@ -3,7 +3,8 @@ namespace SabakaMetal.Uefi;
 public unsafe struct BootServices
 {
     public TableHeader Header;
-    fixed ulong _unused[37];
+    public delegate* unmanaged<ulong, ulong> RaiseTPL;
+    fixed ulong _unused[36];
     public delegate* unmanaged<Guid*, void*, void**, ulong> LocateProtocol;
 }
 
