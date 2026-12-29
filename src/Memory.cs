@@ -2,6 +2,15 @@ using SabakaMetal.Uefi;
 
 namespace SabakaMetal;
 
+internal struct MemoryDescriptor
+{
+    public uint Type;
+    public ulong PhysicalStart;
+    public ulong VirtualStart;
+    public ulong NumberOfPages;
+    public ulong Attribute;
+}
+
 internal unsafe struct MapBuffer
 {
     public fixed ulong Data[2048];
@@ -10,6 +19,8 @@ internal unsafe struct MapBuffer
 internal static unsafe class Memory
 {
     static MapBuffer _map;
+    static ulong _size = 16384;
+    static ulong _descSize;
 
     public static void ExitBootServices(void* imageHandle, SystemTable* table)
     {
@@ -23,5 +34,8 @@ internal static unsafe class Memory
             
             Kernel.Check(table->BootServices->ExitBootServices(imageHandle, key));
         }
+
+        _size = size;
+        _descSize = descSize;
     }
 }
