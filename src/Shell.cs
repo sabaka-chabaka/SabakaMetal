@@ -29,7 +29,7 @@ internal static unsafe class Shell
                             break;
                         default:
                         {
-                            if (Is("help")) Console.Write("Commands: help, clear, bark, panic, mem\r\n");
+                            if (Is("help")) Console.Write("Commands: help, clear, bark, panic, mem, alloc\r\n");
                             else if (Is("clear")) Console.Clear();
                             else if (Is("bark")) Console.Write("Woof!\r\n");
                             else if (Is("panic")) Kernel.Panic("manual panic");
