@@ -1,0 +1,1 @@
+- allocator: use all descriptors type `7` (soon `3`, `4`), add `FreePage`
