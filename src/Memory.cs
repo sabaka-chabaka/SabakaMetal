@@ -38,4 +38,28 @@ internal static unsafe class Memory
         _size = size;
         _descSize = descSize;
     }
+
+    public static void WriteMap()
+    {
+        fixed (ulong* map = _map.Data)
+        {
+            ulong freePages = 0;
+            
+            for (ulong offset = 0; offset < _size; offset += _descSize)
+            {
+                var entry = (MemoryDescriptor*)((byte*)map + offset);
+                if (entry->Type == 7) freePages += entry->NumberOfPages;
+                Console.WriteNumber(entry->Type);
+                Console.WriteChar(' ');
+                Console.WriteHex(entry->PhysicalStart);
+                Console.WriteChar(' ');
+                Console.WriteNumber(entry->NumberOfPages);
+                Console.Write("\r\n");
+            }
+            
+            Console.Write("Free MB: ");
+            Console.WriteNumber(freePages * 4096 / 1024 / 1024);
+            Console.Write("\r\n");
+        }
+    }
 }
