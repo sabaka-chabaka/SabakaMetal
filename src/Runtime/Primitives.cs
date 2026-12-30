@@ -26,6 +26,6 @@ public struct Single { }
 public struct Double { }
 
 public sealed class String { public readonly int Length; }
-public abstract class Array { }
+public abstract class Array { public readonly int Length; }
 public abstract class Delegate { }
 public abstract class MulticastDelegate : Delegate { }
