@@ -25,7 +25,33 @@ public struct UIntPtr { }
 public struct Single { }
 public struct Double { }
 
-public sealed class String { public readonly int Length; }
+public sealed class String
+{
+    public readonly int Length;
+    char _firstChar;
+    
+    public static bool operator ==(string a, string b) => Equals(a, b);
+    public static bool operator !=(string a, string b) => !Equals(a, b);
+
+    public static unsafe bool Equals(string a, string b)
+    {
+        if ((object)a == (object)b) return true;
+        if ((object)a == null || (object)b == null) return false;
+        if (a.Length != b.Length) return false;
+        
+        fixed (char* p1 = &a._firstChar)
+        fixed (char* p2 = &b._firstChar)
+        {
+            for (int i = 0; i < a.Length; i++)
+            {
+                if(p1[i] != p2[i]) return false;
+            }
+            return true;
+        }
+    }
+}
 public abstract class Array { public readonly int Length; }
 public abstract class Delegate { }
 public abstract class MulticastDelegate : Delegate { }
+
+public sealed class RuntimeType { }
