@@ -66,6 +66,17 @@ public sealed class String
                 return p[index];
         }
     }
+
+    static unsafe string New(int length)
+    {
+        object sample = "";
+        var type = **(Internal.Runtime.CompilerHelpers.MethodTable***)&sample;
+
+        void* obj = Internal.Runtime.CompilerHelpers.StartupCodeHelpers.RhpNewArrayFast(type, length + 1);
+        *(int*)((byte*)obj + 8) = length;
+
+        return *(string*)&obj;
+    }
 }
 public abstract class Array { public readonly int Length; }
 public abstract class Delegate { }

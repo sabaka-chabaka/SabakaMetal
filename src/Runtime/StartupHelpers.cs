@@ -32,7 +32,7 @@ class StartupCodeHelpers
     }
 
     [System.Runtime.RuntimeExport("RhpNewArrayFast")]
-    static unsafe void* RhpNewArrayFast(MethodTable* type, int length)
+    internal static unsafe void* RhpNewArrayFast(MethodTable* type, int length)
     {
         var obj = Memory.Alloc(type->BaseSize + (ulong)length * (type->Flags & 0xFFFF));
         *(int*)((byte*)obj + 8) = length;
