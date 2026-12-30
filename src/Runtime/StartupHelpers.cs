@@ -31,8 +31,8 @@ class StartupCodeHelpers
         return obj;
     }
 
-    [System.Runtime.RuntimeExport("RhpNewArray")]
-    static unsafe void* RhpNewArray(MethodTable* type, int length)
+    [System.Runtime.RuntimeExport("RhpNewArrayFast")]
+    static unsafe void* RhpNewArrayFast(MethodTable* type, int length)
     {
         var obj = Memory.Alloc(type->BaseSize + (ulong)length * (type->Flags & 0xFFFF));
         *(int*)((byte*)obj + 8) = length;
@@ -43,4 +43,6 @@ class StartupCodeHelpers
 class ThrowHelpers
 {
     static void ThrowInvalidProgramException() { Kernel.Panic("InvalidProgram"); }
+    static void ThrowIndexOutOfRangeException() => SabakaMetal.Kernel.Panic("IndexOutOfRange");
+    static void ThrowOverflowException() => SabakaMetal.Kernel.Panic("Overflow");
 }
