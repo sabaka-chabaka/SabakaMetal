@@ -26,6 +26,12 @@ internal static unsafe class Console
     public static char ReadKey() => Keyboard.ReadKey();
 
     public static void WriteLine() => Write("\r\n");
+    
+    public static void WriteLine(bool value, Color fg = Color.White, Color bg = Color.Black)
+    {
+        Write(value, fg, bg);
+        WriteLine();
+    }
 
     public static void WriteLine(char* text, Color fg = Color.White, Color bg = Color.Black)
     {
@@ -43,6 +49,18 @@ internal static unsafe class Console
     {
         Write(text, fg, bg);
         Write("\r\n", fg, bg);
+    }
+
+    public static void Write(bool value, Color fg = Color.White, Color bg = Color.Black)
+    {
+        if (value)
+        {
+            Write("True", fg, bg);
+        }
+        else
+        {
+            Write("False", fg, bg);
+        }
     }
 
     public static void Write(string text, Color fg = Color.White, Color bg = Color.Black)
