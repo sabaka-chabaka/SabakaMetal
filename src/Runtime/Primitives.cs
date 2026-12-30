@@ -67,7 +67,7 @@ public sealed class String
         }
     }
 
-    internal static unsafe string New(int length)
+    static unsafe string New(int length)
     {
         object sample = "";
         var type = **(Internal.Runtime.CompilerHelpers.MethodTable***)&sample;
@@ -76,6 +76,33 @@ public sealed class String
         *(int*)((byte*)obj + 8) = length;
 
         return *(string*)&obj;
+    }
+    
+    public static unsafe string Concat(string a, string b)
+    {
+        int lengthA = (object)a == null ? 0 : a.Length;
+        int lengthB = (object)b == null ? 0 : b.Length;
+
+        string result = New(lengthA + lengthB);
+
+        fixed (char* r = &result._firstChar)
+        {
+            if (lengthA > 0)
+            {
+                fixed (char* pa = &a._firstChar)
+                    for (int i = 0; i < lengthA; i++)
+                        r[i] = pa[i];
+            }
+
+            if (lengthB > 0)
+            {
+                fixed (char* pb = &b._firstChar)
+                    for (int i = 0; i < lengthB; i++)
+                        r[lengthA + i] = pb[i];
+            }
+        }
+
+        return result;
     }
 }
 public abstract class Array { public readonly int Length; }
