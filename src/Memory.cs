@@ -24,6 +24,8 @@ internal static unsafe class Memory
 
     static ulong _next;
     static ulong _end;
+    static ulong _heapNext;
+    static ulong _heapEnd;
 
     public static void ExitBootServices(void* imageHandle, SystemTable* table)
     {
@@ -95,5 +97,13 @@ internal static unsafe class Memory
         ulong page = _next;
         _next += 4096;
         return (void*)page;
+    }
+
+    public static void InitHeap()
+    {
+        _heapNext = _next;
+        _heapEnd = _next + 1024 * 4096;
+        _next = _heapEnd;
+        if (_heapEnd > _end) Kernel.Panic("Heap overflow");
     }
 }
