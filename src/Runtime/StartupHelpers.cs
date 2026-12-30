@@ -30,6 +30,14 @@ class StartupCodeHelpers
         *(MethodTable**)obj = type;
         return obj;
     }
+
+    [System.Runtime.RuntimeExport("RhpNewArray")]
+    static unsafe void* RhpNewArray(MethodTable* type, int length)
+    {
+        var obj = Memory.Alloc(type->BaseSize + (ulong)length * (type->Flags & 0xFFFF));
+        *(int*)((byte*)obj + 8) = length;
+        return obj;
+    }
 }
 
 class ThrowHelpers
