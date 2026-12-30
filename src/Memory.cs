@@ -106,4 +106,22 @@ internal static unsafe class Memory
         _next = _heapEnd;
         if (_heapEnd > _end) Kernel.Panic("Heap overflow");
     }
+    
+    public static void* Alloc(ulong size)
+    {
+        size = (size + 7) & ~7UL;
+
+        if (_heapNext + size > _heapEnd)
+        {
+            Kernel.Panic("Heap overflow");
+        }
+
+        byte* result = (byte*)_heapNext;
+        _heapNext += size;
+
+        for (ulong i = 0; i < size; i++)
+            result![i] = 0;
+
+        return result;
+    }
 }

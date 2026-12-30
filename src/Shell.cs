@@ -39,6 +39,13 @@ internal static unsafe class Shell
                                 Console.WriteHex((ulong)Memory.AllocPage());
                                 Console.Write("\r\n");
                             }
+                            else if (Is("heap"))
+                            {
+                                Console.WriteHex((ulong)Memory.Alloc(24));
+                                Console.Write("\r\n");
+                                Console.WriteHex((ulong)Memory.Alloc(24));
+                                Console.Write("\r\n");
+                            }
                             else Console.Write("Unknown command\r\n");
                             break;
                         }
