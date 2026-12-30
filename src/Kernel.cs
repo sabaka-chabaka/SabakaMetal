@@ -14,7 +14,7 @@ internal static unsafe class Kernel
         Console.Clear();
         
         Memory.ExitBootServices(imageHandle, systemTable);
-        Console.Write("UEFI exit successful\r\n", bg: Color.Green);
+        Console.WriteLine("UEFI exit successful", bg: Color.Green);
         Memory.InitAllocator();
         Memory.InitHeap();
         

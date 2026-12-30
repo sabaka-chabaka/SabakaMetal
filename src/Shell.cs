@@ -58,7 +58,7 @@ internal static unsafe class Shell
                     {
                         _buffer.Chars[_length] = c;
                         _length++;
-                        Console.WriteChar(c);
+                        Console.Write(c);
                     }
                     break;
             }

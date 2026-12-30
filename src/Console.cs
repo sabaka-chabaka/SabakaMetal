@@ -25,6 +25,20 @@ internal static unsafe class Console
 
     public static char ReadKey() => Keyboard.ReadKey();
 
+    public static void WriteLine() => Write("\r\n");
+
+    public static void WriteLine(char* text, Color fg = Color.White, Color bg = Color.Black)
+    {
+        Write(text, fg, bg);
+        WriteLine();
+    }
+
+    public static void WriteLine(ulong value, Color fg = Color.White, Color bg = Color.Black)
+    {
+        Write(value, fg, bg);
+        WriteLine();
+    }
+
     public static void WriteLine(string text, Color fg = Color.White, Color bg = Color.Black)
     {
         Write(text, fg, bg);
@@ -42,10 +56,10 @@ internal static unsafe class Console
         if (text == null) return;
 
         for (; *text != '\0'; text++)
-            WriteChar(*text, fg, bg);
+            Write(*text, fg, bg);
     }
 
-    public static void WriteChar(char c, Color fg = Color.White, Color bg = Color.Black)
+    public static void Write(char c, Color fg = Color.White, Color bg = Color.Black)
     {
         Serial.Write(c);
         
@@ -84,7 +98,7 @@ internal static unsafe class Console
         }
     }
 
-    public static void WriteNumber(ulong value, Color fg = Color.White, Color bg = Color.Black)
+    public static void Write(ulong value, Color fg = Color.White, Color bg = Color.Black)
     {
         fixed (char* chars = _number.Chars)
         {

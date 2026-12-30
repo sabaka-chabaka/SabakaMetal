@@ -55,16 +55,16 @@ internal static unsafe class Memory
             {
                 var entry = (MemoryDescriptor*)((byte*)map + offset);
                 if (entry->Type == 7) freePages += entry->NumberOfPages;
-                Console.WriteNumber(entry->Type);
-                Console.WriteChar(' ');
+                Console.Write(entry->Type);
+                Console.Write(' ');
                 Console.WriteHex(entry->PhysicalStart);
-                Console.WriteChar(' ');
-                Console.WriteNumber(entry->NumberOfPages);
+                Console.Write(' ');
+                Console.Write(entry->NumberOfPages);
                 Console.Write("\r\n");
             }
             
             Console.Write("Free MB: ");
-            Console.WriteNumber(freePages * 4096 / 1024 / 1024);
+            Console.Write(freePages * 4096 / 1024 / 1024);
             Console.Write("\r\n");
         }
     }
@@ -86,17 +86,17 @@ internal static unsafe class Memory
         ulong total = _heapEnd - _heapStart;
 
         Console.Write("Total free: ");
-        Console.WriteNumber(freePages * 4096 / 1024 / 1024);
+        Console.Write(freePages * 4096 / 1024 / 1024);
         Console.Write(" MB\r\n");
 
         Console.Write("Allocator:  ");
-        Console.WriteNumber((_end - _next) / 1024 / 1024);
+        Console.Write((_end - _next) / 1024 / 1024);
         Console.Write(" MB left\r\n");
 
         Console.Write("Heap:       ");
-        Console.WriteNumber(used);
+        Console.Write(used);
         Console.Write(" B used of ");
-        Console.WriteNumber(total / 1024);
+        Console.Write(total / 1024);
         Console.Write(" KB\r\n");
     }
     
