@@ -5,6 +5,11 @@ internal unsafe struct CommandBuffer
     public fixed char Chars[64];
 }
 
+internal class Dog
+{
+    public int Age;
+}
+
 internal static unsafe class Shell
 {
     static CommandBuffer _buffer;
@@ -44,6 +49,18 @@ internal static unsafe class Shell
                                 Console.WriteHex((ulong)Memory.Alloc(24));
                                 Console.Write("\r\n");
                                 Console.WriteHex((ulong)Memory.Alloc(24));
+                                Console.Write("\r\n");
+                            }
+                            else if (Is("dog"))
+                            {
+                                var rex = new Dog();
+                                var sharik = new Dog();
+                                rex.Age = 3;
+                                sharik.Age = 5;
+                                
+                                Console.WriteNumber((ulong)rex.Age);
+                                Console.Write(" ");
+                                Console.WriteNumber((ulong)sharik.Age);
                                 Console.Write("\r\n");
                             }
                             else Console.Write("Unknown command\r\n");
