@@ -67,7 +67,7 @@ public sealed class String
         }
     }
 
-    static unsafe string New(int length)
+    internal static unsafe string New(int length)
     {
         object sample = "";
         var type = **(Internal.Runtime.CompilerHelpers.MethodTable***)&sample;
