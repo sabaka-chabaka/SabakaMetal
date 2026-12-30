@@ -1,4 +1,7 @@
 // ReSharper disable once CheckNamespace
+
+using SabakaMetal;
+
 namespace System;
 
 public class Object
@@ -47,6 +50,20 @@ public sealed class String
                 if(p1[i] != p2[i]) return false;
             }
             return true;
+        }
+    }
+
+    public unsafe char this[int index]
+    {
+        get
+        {
+            if (index < 0 || index >= Length)
+            {
+                Kernel.Panic("String index out of range.");
+            }
+
+            fixed (char* p = &_firstChar)
+                return p[index];
         }
     }
 }
