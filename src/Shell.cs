@@ -34,48 +34,10 @@ internal static unsafe class Shell
                             break;
                         default:
                         {
-                            if (Is("help")) Console.Write("Commands: help, clear, bark, panic, mem, alloc, heap, dog, arr\r\n");
+                            if (Is("help")) Console.Write("Commands: help, clear, mem, memmap\r\n");
                             else if (Is("clear")) Console.Clear();
-                            else if (Is("bark")) Console.Write("Woof!\r\n");
-                            else if (Is("panic")) Kernel.Panic("manual panic");
-                            else if (Is("mem")) Memory.WriteMap();
-                            else if (Is("alloc"))
-                            {
-                                Console.WriteHex((ulong)Memory.AllocPage());
-                                Console.Write("\r\n");
-                            }
-                            else if (Is("heap"))
-                            {
-                                Console.WriteHex((ulong)Memory.Alloc(24));
-                                Console.Write("\r\n");
-                                Console.WriteHex((ulong)Memory.Alloc(24));
-                                Console.Write("\r\n");
-                            }
-                            else if (Is("dog"))
-                            {
-                                var rex = new Dog();
-                                var sharik = new Dog();
-                                rex.Age = 3;
-                                sharik.Age = 5;
-                                
-                                Console.WriteNumber((ulong)rex.Age);
-                                Console.Write(" ");
-                                Console.WriteNumber((ulong)sharik.Age);
-                                Console.Write("\r\n");
-                            }
-                            else if (Is("arr"))
-                            {
-                                var numbers = new int[10];
-                                numbers[0] = 7;
-                                numbers[9] = 42;
-
-                                Console.WriteNumber((ulong)numbers[0]);
-                                Console.Write(" ");
-                                Console.WriteNumber((ulong)numbers[9]);
-                                Console.Write(" ");
-                                Console.WriteNumber((ulong)numbers.Length);
-                                Console.Write("\r\n");
-                            }
+                            else if (Is("mem")) Memory.WriteStats();
+                            else if (Is("memmap")) Memory.WriteMap();
                             else Console.Write("Unknown command\r\n");
                             break;
                         }

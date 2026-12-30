@@ -26,6 +26,7 @@ internal static unsafe class Memory
     static ulong _end;
     static ulong _heapNext;
     static ulong _heapEnd;
+    static ulong _heapStart;
 
     public static void ExitBootServices(void* imageHandle, SystemTable* table)
     {
@@ -68,6 +69,37 @@ internal static unsafe class Memory
         }
     }
 
+    public static void WriteStats()
+    {
+        ulong freePages = 0;
+
+        fixed (ulong* map = _map.Data)
+        {
+            for (ulong offset = 0; offset < _size; offset += _descSize)
+            {
+                var entry = (MemoryDescriptor*)((byte*)map + offset);
+                if (entry->Type == 7) freePages += entry->NumberOfPages;
+            }
+        }
+
+        ulong used = _heapNext - _heapStart;
+        ulong total = _heapEnd - _heapStart;
+
+        Console.Write("Total free: ");
+        Console.WriteNumber(freePages * 4096 / 1024 / 1024);
+        Console.Write(" MB\r\n");
+
+        Console.Write("Allocator:  ");
+        Console.WriteNumber((_end - _next) / 1024 / 1024);
+        Console.Write(" MB left\r\n");
+
+        Console.Write("Heap:       ");
+        Console.WriteNumber(used);
+        Console.Write(" B used of ");
+        Console.WriteNumber(total / 1024);
+        Console.Write(" KB\r\n");
+    }
+    
     public static void InitAllocator()
     {
         fixed (ulong* map = _map.Data)
@@ -102,6 +134,7 @@ internal static unsafe class Memory
     public static void InitHeap()
     {
         _heapNext = _next;
+        _heapStart = _next;
         _heapEnd = _next + 1024 * 4096;
         _next = _heapEnd;
         if (_heapEnd > _end) Kernel.Panic("Heap overflow");
