@@ -1,2 +1,2 @@
 - allocator: use all descriptors type `7` (soon `3`, `4`), add `FreePage`
-- console: add unified methods for QoL
+- shell: rewrite with clean arch
