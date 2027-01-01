@@ -23,8 +23,55 @@ public struct Int16 { }
 public struct UInt16 { }
 public struct Int32 { }
 public struct UInt32 { }
-public struct Int64 { }
-public struct UInt64 { }
+
+public struct Int64
+{
+    public override unsafe string ToString()
+    {
+        long value = this;
+        bool isNegative = value < 0;
+        ulong abs = isNegative ? 0UL - (ulong)value : (ulong)value;
+
+        var chars = new char[21];
+
+        fixed (char* p = chars)
+        {
+            int i = 21;
+
+            do
+            {
+                p[--i] = (char)('0' + abs % 10);
+                abs /= 10;
+            } while (abs != 0);
+
+            if (isNegative) p[--i] = '-';
+
+            return string.FromChars(p + i, 21 - i);
+        }
+    }
+}
+
+public struct UInt64
+{
+    public override unsafe string ToString()
+    {
+        ulong value = this;
+        var chars = new char[20];
+
+        fixed (char* p = chars)
+        {
+            int i = 20;
+
+            do
+            {
+                p[--i] = (char)('0' + value % 10);
+                value /= 10;
+            } while (value != 0);
+
+            return string.FromChars(p + i, 20 - i);
+        }
+    }
+}
 public struct IntPtr { }
 public struct UIntPtr { }
 public struct Single { }
