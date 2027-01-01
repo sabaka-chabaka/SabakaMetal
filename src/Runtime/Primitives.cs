@@ -7,6 +7,8 @@ namespace System;
 public class Object
 { 
     IntPtr _methodTable;
+
+    public virtual string ToString() => "System.Object";
 }
 
 public struct Void { }
@@ -35,6 +37,8 @@ public sealed class String
     
     public static bool operator ==(string a, string b) => Equals(a, b);
     public static bool operator !=(string a, string b) => !Equals(a, b);
+
+    public override string ToString() => this;
 
     public static unsafe bool Equals(string a, string b)
     {
