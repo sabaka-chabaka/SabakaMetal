@@ -9,12 +9,9 @@ internal unsafe struct NumberBuffer
 
 internal static unsafe class Console
 {
-    static SystemTable* _systemTable;
     static NumberBuffer _number;
     static int _x;
     static int _y;
-
-    public static void Init(SystemTable* systemTable) => _systemTable = systemTable;
 
     public static void Clear(Color bg = Color.Black)
     {

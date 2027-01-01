@@ -10,7 +10,6 @@ internal static unsafe class Kernel
     static long EfiMain(void* imageHandle, SystemTable* systemTable)
     {
         Graphics.Init(systemTable);
-        Console.Init(systemTable);
         Console.Clear();
         
         Memory.ExitBootServices(imageHandle, systemTable);

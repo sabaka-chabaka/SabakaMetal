@@ -55,17 +55,13 @@ internal static unsafe class Memory
             {
                 var entry = (MemoryDescriptor*)((byte*)map + offset);
                 if (entry->Type == 7) freePages += entry->NumberOfPages;
-                Console.Write(entry->Type);
-                Console.Write(' ');
+                Console.Write("Type: " + entry->Type);
+                Console.Write("PhysicalStart: ");
                 Console.WriteHex(entry->PhysicalStart);
-                Console.Write(' ');
-                Console.Write(entry->NumberOfPages);
-                Console.Write("\r\n");
+                Console.Write(" | ");
+                Console.WriteLine("Number of pages: " + entry->NumberOfPages);
             }
-            
-            Console.Write("Free MB: ");
-            Console.Write(freePages * 4096 / 1024 / 1024);
-            Console.Write("\r\n");
+            Console.WriteLine();
         }
     }
 
