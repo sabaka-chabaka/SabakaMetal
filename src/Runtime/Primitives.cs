@@ -267,6 +267,23 @@ public sealed class String
         
         return result;
     }
+
+    public string Substring(int start) => Substring(start, Length - start);
+    
+    public unsafe string Substring(int start, int length)
+    {
+        if (start < 0 || start > Length)
+            Kernel.Panic("String start out of range.");
+
+        if (length < 0 || length > Length - start)
+            Kernel.Panic("String length out of range.");
+
+        if (length == 0) return "";
+        if (start == 0 && length == Length) return this;
+
+        fixed (char* r = &_firstChar)
+            return FromChars(r + start, length);
+    }
 }
 public abstract class Array
 {
