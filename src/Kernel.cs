@@ -35,7 +35,7 @@ internal static unsafe class Kernel
         {
             Console.Write("\r\nStatus: ", Color.Black, Color.Yellow);
             Console.WriteHex(status, Color.Black, Color.Yellow);
-            Panic("UEFI status isn't 0.");
+            Panic("UEFI ERROR");
         }
     }
 }
