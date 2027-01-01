@@ -15,14 +15,69 @@ public struct Void { }
 public abstract class ValueType { }
 public abstract class Enum : ValueType { }
 
-public struct Boolean { }
-public struct Char { }
-public struct SByte { }
-public struct Byte { }
-public struct Int16 { }
-public struct UInt16 { }
-public struct Int32 { }
-public struct UInt32 { }
+public struct Boolean
+{
+    public override string ToString() => this ? "True" : "False";
+}
+
+public struct Char
+{
+    public override unsafe string ToString()
+    {
+        fixed (char* c = &this)
+        {
+            return string.FromChars(c, 1);
+        }
+    }
+}
+
+public struct SByte
+{
+    public override string ToString()
+    {
+        return ((long)this).ToString();
+    }
+}
+
+public struct Byte
+{
+    public override string ToString()
+    {
+        return ((ulong)this).ToString();
+    }
+}
+
+public struct Int16
+{
+    public override string ToString()
+    {
+        return ((long)this).ToString();
+    }
+}
+
+public struct UInt16
+{
+    public override string ToString()
+    {
+        return ((ulong)this).ToString();
+    }
+}
+
+public struct Int32
+{
+    public override string ToString()
+    {
+        return ((long)this).ToString();
+    }
+}
+
+public struct UInt32
+{
+    public override string ToString()
+    {
+        return ((ulong)this).ToString();
+    }
+}
 
 public struct Int64
 {
@@ -72,10 +127,50 @@ public struct UInt64
         }
     }
 }
-public struct IntPtr { }
-public struct UIntPtr { }
-public struct Single { }
-public struct Double { }
+public struct IntPtr
+{
+    public override unsafe string ToString()
+    {
+        fixed (IntPtr* p = &this)
+            return (*(long*)p).ToString();
+    }
+}
+
+public struct UIntPtr
+{
+    public override unsafe string ToString()
+    {
+        fixed (UIntPtr* p = &this)
+            return (*(ulong*)p).ToString();
+    }
+}
+
+public struct Single
+{
+    public override string ToString() => ((double)this).ToString();
+}
+
+public struct Double
+{
+    public override string ToString()
+    {
+        double value = this;
+        if (value != value) return "NaN";
+
+        bool negative = value < 0;
+        if (negative) value = -value;
+        if (value > 1e18) return negative ? "-TooBig" : "TooBig";
+
+        ulong whole = (ulong)value;
+        ulong frac = (ulong)((value - whole) * 1000 + 0.5);   // 3 знака
+        if (frac >= 1000) { whole++; frac -= 1000; }
+
+        string zeros = frac < 10 ? "00" : frac < 100 ? "0" : "";
+        string result = whole.ToString() + "." + zeros + frac.ToString();
+
+        return negative ? "-" + result : result;
+    }
+}
 
 public sealed class String
 {
@@ -155,6 +250,10 @@ public sealed class String
 
         return result;
     }
+    
+    public static string Concat(string a, string b, string c) => Concat(Concat(a, b), c);
+
+    public static string Concat(string a, string b, string c, string d) => Concat(Concat(a, b), Concat(c, d));
 
     public static unsafe string FromChars(char* source, int length)
     { 
@@ -169,7 +268,12 @@ public sealed class String
         return result;
     }
 }
-public abstract class Array { public readonly int Length; }
+public abstract class Array
+{
+    public readonly int Length;
+
+    public override string ToString() => "Array[" + Length + "]";
+}
 public abstract class Delegate { }
 public abstract class MulticastDelegate : Delegate { }
 
