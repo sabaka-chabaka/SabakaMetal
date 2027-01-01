@@ -162,7 +162,7 @@ public struct Double
         if (value > 1e18) return negative ? "-TooBig" : "TooBig";
 
         ulong whole = (ulong)value;
-        ulong frac = (ulong)((value - whole) * 1000 + 0.5);   // 3 знака
+        ulong frac = (ulong)((value - whole) * 1000 + 0.5);
         if (frac >= 1000) { whole++; frac -= 1000; }
 
         string zeros = frac < 10 ? "00" : frac < 100 ? "0" : "";

@@ -10,7 +10,7 @@
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <IlcSystemModule>SabakaMetal</IlcSystemModule>
     <PublishAot>true</PublishAot>
-    <NoWarn>$(NoWarn);CS0169;CS0649;CS9113;CS0660;CS0661;CS8500</NoWarn>
+    <NoWarn>$(NoWarn);CS0169;CS0649;CS9113;CS0660;CS0661;CS8500;CS1718</NoWarn>
   </PropertyGroup>
 
   <Target Name="CustomizeReferences" BeforeTargets="BeforeCompile" AfterTargets="FindReferenceAssembliesForReferences">
