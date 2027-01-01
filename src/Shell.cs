@@ -32,7 +32,7 @@ internal static unsafe class Shell
                         else if (input == "clear") Console.Clear();
                         else if (input == "mem") Memory.WriteStats();
                         else if (input == "memmap") Memory.WriteMap();
-                        else if (StartsWith(input, "echo ")) Console.WriteLine(input.Substring("echo ".Length));
+                        else if (input.StartsWith("echo ")) Console.WriteLine(input.Substring("echo ".Length));
                         else Console.WriteLine("Unknown command");
                     }
 
@@ -57,7 +57,4 @@ internal static unsafe class Shell
             }
         }
     }
-    
-    static bool StartsWith(string text, string prefix) =>
-        text.Length >= prefix.Length && text.Substring(0, prefix.Length) == prefix;
 }

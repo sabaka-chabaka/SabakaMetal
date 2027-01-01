@@ -268,6 +268,9 @@ public sealed class String
         return result;
     }
 
+    public bool StartsWith(string prefix) =>
+        Length >= prefix.Length && Substring(0, prefix.Length) == prefix;
+
     public string Substring(int start) => Substring(start, Length - start);
     
     public unsafe string Substring(int start, int length)

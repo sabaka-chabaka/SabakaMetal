@@ -48,17 +48,8 @@ internal static unsafe class Console
         Write("\r\n", fg, bg);
     }
 
-    public static void Write(bool value, Color fg = Color.White, Color bg = Color.Black)
-    {
-        if (value)
-        {
-            Write("True", fg, bg);
-        }
-        else
-        {
-            Write("False", fg, bg);
-        }
-    }
+    public static void Write(bool value, Color fg = Color.White, Color bg = Color.Black) =>
+        Write(value.ToString(), fg, bg);
 
     public static void Write(string text, Color fg = Color.White, Color bg = Color.Black)
     {
@@ -113,26 +104,13 @@ internal static unsafe class Console
         }
     }
 
-    public static void Write(ulong value, Color fg = Color.White, Color bg = Color.Black)
-    {
-        fixed (char* chars = _number.Chars)
-        {
-            int i = 20;
-            chars[i] = '\0';
-
-            do
-            {
-                chars[--i] = (char)('0' + value % 10);
-                value /= 10;
-            } while (value != 0);
-
-            Write(chars + i, fg, bg);
-        }
-    }
+    public static void Write(ulong value, Color fg = Color.White, Color bg = Color.Black) =>
+        Write(value.ToString(), fg, bg);
 
     public static void WriteHex(ulong value, Color fg = Color.White, Color bg = Color.Black)
     {
-        fixed (char* digits = "0123456789ABCDEF")
+        const string digits = "0123456789ABCDEF";
+
         fixed (char* chars = _number.Chars)
         {
             int i = 20;
@@ -140,7 +118,7 @@ internal static unsafe class Console
 
             do
             {
-                chars[--i] = digits[value % 16];
+                chars[--i] = digits[(int)(value % 16)];
                 value /= 16;
             } while (value != 0);
 

@@ -45,18 +45,15 @@ internal static unsafe class Graphics
     {
         if (c < 32 || c > 126) return;
 
-        fixed (char* font = Font.Data)
-        {
-            char* glyph = font + (c - 32) * CharHeight;
+        int glyph = (c - 32) * CharHeight;
 
-            for (int i = 0; i < CharHeight; i++)
+        for (int i = 0; i < CharHeight; i++)
+        {
+            var bits = Font.Data[glyph + i];
+            for (int j = 0; j < CharWidth; j++)
             {
-                var bits = glyph[i];
-                for (int j = 0; j < CharWidth; j++)
-                {
-                    if ((bits & (0x8000 >> j)) != 0)
-                        FillRect(x + j, y + i, 1, 1, color);
-                }
+                if ((bits & (0x8000 >> j)) != 0)
+                    FillRect(x + j, y + i, 1, 1, color);
             }
         }
     }

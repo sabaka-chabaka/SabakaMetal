@@ -49,17 +49,8 @@ internal static unsafe class Keyboard
 
     static char ToChar(byte code, bool shift)
     {
-        if (shift)
-        {
-            if (code >= Shifted.Length) return '\0';
-            
-            fixed(char* table = Shifted)
-                return table[code];
-        }
+        var table = shift ? Shifted : Normal;
 
-        if (code >= Normal.Length) return '\0';
-
-        fixed (char* table = Normal)
-            return table[code];
+        return code < table.Length ? table[code] : '\0';
     }
 }

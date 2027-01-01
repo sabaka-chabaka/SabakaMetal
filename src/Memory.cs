@@ -49,14 +49,11 @@ internal static unsafe class Memory
     {
         fixed (ulong* map = _map.Data)
         {
-            ulong freePages = 0;
-            
             for (ulong offset = 0; offset < _size; offset += _descSize)
             {
                 var entry = (MemoryDescriptor*)((byte*)map + offset);
-                if (entry->Type == 7) freePages += entry->NumberOfPages;
                 Console.Write("Type: " + entry->Type);
-                Console.Write("PhysicalStart: ");
+                Console.Write(" | PhysicalStart: ");
                 Console.WriteHex(entry->PhysicalStart);
                 Console.Write(" | ");
                 Console.WriteLine("Number of pages: " + entry->NumberOfPages);
@@ -81,19 +78,10 @@ internal static unsafe class Memory
         ulong used = _heapNext - _heapStart;
         ulong total = _heapEnd - _heapStart;
 
-        Console.Write("Total free: ");
-        Console.Write(freePages * 4096 / 1024 / 1024);
-        Console.Write(" MB\r\n");
-
-        Console.Write("Allocator:  ");
-        Console.Write((_end - _next) / 1024 / 1024);
-        Console.Write(" MB left\r\n");
-
-        Console.Write("Heap:       ");
-        Console.Write(used);
-        Console.Write(" B used of ");
-        Console.Write(total / 1024);
-        Console.Write(" KB\r\n");
+        Console.WriteLine("Total free: " + freePages * 4096 / 1024 / 1024 + " MB");
+        Console.WriteLine("Allocator:  " + (_end - _next) / 1024 / 1024 + " MB left");
+        Console.Write("Heap:       " + used + " B used of ");
+        Console.WriteLine(total / 1024 + " KB");
     }
     
     public static void InitAllocator()
