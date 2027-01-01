@@ -104,6 +104,19 @@ public sealed class String
 
         return result;
     }
+
+    public static unsafe string FromChars(char* source, int length)
+    { 
+        string result = New(length);
+
+        fixed (char* r = &result._firstChar)
+        {
+            for (int i = 0; i < length; i++)
+                r[i] = source[i];
+        }
+        
+        return result;
+    }
 }
 public abstract class Array { public readonly int Length; }
 public abstract class Delegate { }
