@@ -5,11 +5,6 @@ internal unsafe struct CommandBuffer
     public fixed char Chars[64];
 }
 
-internal class Dog
-{
-    public int Age;
-}
-
 internal static unsafe class Shell
 {
     static CommandBuffer _buffer;
@@ -26,21 +21,18 @@ internal static unsafe class Shell
             switch (c)
             {
                 case '\r':
-                    Console.Write("\r\n");
-                    _buffer.Chars[_length] = '\0';
-                    switch (_length)
+                    Console.WriteLine();
+
+                    fixed (char* p = _buffer.Chars)
                     {
-                        case 0:
-                            break;
-                        default:
-                        {
-                            if (Is("help")) Console.Write("Commands: help, clear, mem, memmap\r\n");
-                            else if (Is("clear")) Console.Clear();
-                            else if (Is("mem")) Memory.WriteStats();
-                            else if (Is("memmap")) Memory.WriteMap();
-                            else Console.Write("Unknown command\r\n");
-                            break;
-                        }
+                        string input = string.FromChars(p, _length);
+                        
+                        if (input == "") { }
+                        else if (input == "help") Console.WriteLine("Commands: help, clear, mem, memmap");
+                        else if (input == "clear") Console.Clear();
+                        else if (input == "mem") Memory.WriteStats();
+                        else if (input == "memmap") Memory.WriteMap();
+                        else Console.WriteLine("Unknown command");
                     }
 
                     _length = 0;
@@ -62,18 +54,6 @@ internal static unsafe class Shell
                     }
                     break;
             }
-        }
-    }
-
-    static bool Is(string command)
-    {
-        fixed (char* c = command)
-        {
-            int i = 0;
-
-            while (c[i] != '\0' && _buffer.Chars[i] == c[i]) i++;
-
-            return _buffer.Chars[i] == c[i];
         }
     }
 }
